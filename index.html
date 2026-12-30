@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mega Collab — Marga Xionara</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .subtitle strong {
+      color: #c084fc;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #a855f7;
+    }
+
+    .upload-box {
+      border: 2px dashed rgba(168, 85, 247, 0.5);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: rgba(30, 41, 59, 0.4);
+    }
+
+    .upload-box:hover {
+      border-color: #ec4899;
+      background: rgba(30, 41, 59, 0.7);
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .preview-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #a855f7;
+      margin: 0 auto 10px;
+      display: none;
+    }
+
+    .upload-text {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .upload-text span {
+      color: #c084fc;
+      font-weight: 600;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      text-align: center;
+      display: none;
+    }
+
+    .status.loading {
+      display: block;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+
+    .status.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .status.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="badge">✨ Official Event</div>
+    <h1>MEGA COLLAB</h1>
+    <p class="subtitle">Diadakan oleh <strong>Marga Xionara</strong>. Kirim foto profil terbaikmu untuk masuk ke dalam project kolaborasi!</p>
+
+    <form id="collabForm">
+      <div class="form-group">
+        <label for="namaPeserta">Nama / Nickname Peserta</label>
+        <input type="text" id="namaPeserta" placeholder="Contoh: Raka Xionara" required />
+      </div>
+
+      <div class="form-group">
+        <label>Foto Profil (PNG / JPG)</label>
+        <label class="upload-box" for="fotoProfil">
+          <img id="preview" class="preview-img" alt="Preview Foto" />
+          <div class="upload-text" id="uploadText">
+            <span>Klik untuk pilih foto</span><br />Maksimal disarankan 3 MB
+          </div>
+          <input type="file" id="fotoProfil" accept="image/png, image/jpeg, image/webp" required />
+        </label>
+      </div>
+
+      <button type="submit" id="submitBtn">Kirim ke Google Drive</button>
+    </form>
+
+    <div id="statusBox" class="status"></div>
+
+    <div class="footer">
+      © 2026 Mega Collab • Marga Xionara
+    </div>
+  </div>
+
+  <script>
+    // Tempel Web App URL dari Google Apps Script di sini
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-n3e-dm70mcEve6HBVYRTXKFNRmovh1eQ1zXehCEM--WbydpP0ITGwqZD7t36Au6aDg/exec';
+
+    const form = document.getElementById('collabForm');
+    const fileInput = document.getElementById('fotoProfil');
+    const preview = document.getElementById('preview');
+    const uploadText = document.getElementById('uploadText');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    // Menampilkan preview foto saat dipilih
+    fileInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+          uploadText.innerHTML = `<span>${file.name}</span><br/>Klik untuk mengganti foto`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Proses kirim data ke Google Apps Script
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nama = document.getElementById('namaPeserta').value.trim();
+      const file = fileInput.files[0];
+
+      if (!file) return;
+
+      if (SCRIPT_URL === 'URL_WEB_APP_APPS_SCRIPT_KAMU') {
+        statusBox.className = 'status error';
+        statusBox.textContent = 'Harap ganti SCRIPT_URL dengan URL Web App Google Apps Script kamu terlebih dahulu.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusBox.className = 'status loading';
+      statusBox.textContent = 'Mengunggah foto ke Google Drive Marga Xionara...';
+
+      const reader = new FileReader();
+      reader.onload = async function () {
+        // Mengambil bagian base64 saja
+        const base64Data = reader.result.split(',')[1];
+        const ext = file.name.split('.').pop();
+        const safeName = nama.replace(/[^a-zA-Z0-9_-]/g, '_');
+        const filename = `${safeName}_MegaCollab.${ext}`;
+
+        const payload = {
+          filename: filename,
+          mimeType: file.type,
+          base64: base64Data
+        };
+
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          statusBox.className = 'status success';
+          statusBox.textContent = 'Berhasil! Foto profil kamu sudah masuk ke Google Drive Marga Xionara.';
+          form.reset();
+          preview.style.display = 'none';
+          uploadText.innerHTML = '<span>Klik untuk pilih foto</span><br/>Maksimal disarankan 3 MB';
+        } catch (err) {
+          statusBox.className = 'status error';
+          statusBox.textContent = 'Gagal mengunggah foto. Coba lagi nanti.';
+        } finally {
+          submitBtn.disabled = false;
+        }
+      };
+
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
